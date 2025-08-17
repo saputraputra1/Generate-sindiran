@@ -206,12 +206,16 @@
 
         <!-- Main Tab Buttons -->
         <div class="tab-buttons">
-            <button class="tab-btn active" onclick="openMainTab('sindiran-generator', event)">Generator Sindiran</button>
+            <button class="tab-btn" onclick="openMainTab('sindiran-generator', event)">Generator Sindiran</button>
             <button class="tab-btn" onclick="openMainTab('baper-generator', event)">Generator Baper</button>
         </div>
 
+        <div id="initial-message" style="text-align: center; padding: 50px; font-size: 1.5em; color: #555; font-weight: 600;">
+            <p>Pilih menu yang anda inginkan 🙏</p>
+        </div>
+
         <!-- Main Tab Content: Sindiran -->
-        <div id="sindiran-generator" class="main-tab-content active">
+        <div id="sindiran-generator" class="main-tab-content" style="display: none;">
             <div class="tab-buttons sub-tabs">
                 <button class="tab-btn active" onclick="openSubTab('sindiran-auto-tab', 'sindiran-generator', event)">Otomatis</button>
                 <button class="tab-btn" onclick="openSubTab('sindiran-manual-tab', 'sindiran-generator', event)">Manual</button>
@@ -249,7 +253,7 @@
         </div>
 
         <!-- Main Tab Content: Baper -->
-        <div id="baper-generator" class="main-tab-content">
+        <div id="baper-generator" class="main-tab-content" style="display: none;">
             <div class="tab-buttons sub-tabs">
                 <button class="tab-btn active" onclick="openSubTab('baper-auto-tab', 'baper-generator', event)">Otomatis</button>
                 <button class="tab-btn" onclick="openSubTab('baper-manual-tab', 'baper-generator', event)">Manual</button>
@@ -447,9 +451,16 @@
 
         // --- FUNGSI TAB ---
         function openMainTab(tabId, event) {
+            document.getElementById('initial-message').style.display = 'none';
+
             const mainTabs = document.querySelectorAll('.main-tab-content');
-            mainTabs.forEach(tab => tab.classList.remove('active'));
-            document.getElementById(tabId).classList.add('active');
+            mainTabs.forEach(tab => {
+                tab.style.display = 'none';
+                tab.classList.remove('active');
+            });
+            const selectedTab = document.getElementById(tabId);
+            selectedTab.style.display = 'block';
+            selectedTab.classList.add('active');
 
             const mainTabButtons = document.querySelectorAll('.tab-buttons:not(.sub-tabs) .tab-btn');
             mainTabButtons.forEach(btn => btn.classList.remove('active'));
@@ -539,14 +550,16 @@
         
         function resetForm() {
             document.getElementById('result-container').style.display = 'none';
-            
-            // Show all main tab contents again
+            document.getElementById('initial-message').style.display = 'block';
+
+            // Hide all main tab contents
             document.querySelectorAll('.main-tab-content').forEach(tab => {
-                const mainTabButton = document.querySelector(`.tab-btn[onclick*="'${tab.id}'"]`);
-                if (mainTabButton && mainTabButton.classList.contains('active')) {
-                    tab.style.display = 'block';
-                }
+                tab.style.display = 'none';
             });
+
+            // Deactivate all main tab buttons
+            const mainTabButtons = document.querySelectorAll('.tab-buttons:not(.sub-tabs) .tab-btn');
+            mainTabButtons.forEach(btn => btn.classList.remove('active'));
 
             // Reset input values for all generators
             ['auto-name-sindiran', 'manual-name-sindiran', 'custom-sindiran', 'auto-name-baper', 'manual-name-baper', 'custom-baper'].forEach(id => {
