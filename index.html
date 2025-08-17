@@ -223,8 +223,8 @@
                     <input type="text" id="auto-name-sindiran" placeholder="Contoh: Budi, Ani, atau Joko">
                 </div>
                 <div class="input-section">
-                    <label for="insult-level">Level Sindiran:</label>
-                    <select id="insult-level">
+                    <label for="sindiran-level">Level Sindiran:</label>
+                    <select id="sindiran-level">
                         <option value="mild">Ringan (Baper dikit 😏)</option>
                         <option value="medium">Sedang (Nangis di kamar 😢)</option>
                         <option value="savage">Pedas (Mental breakdown 🤯)</option>
@@ -232,7 +232,7 @@
                         <option value="socmed">Media Sosial (Netizen Life 💻)</option>
                     </select>
                 </div>
-                <button onclick="generateAutoInsult()">Buat Sindiran Otomatis</button>
+                <button onclick="generateAutoSindiran()">Buat Sindiran Otomatis</button>
             </div>
 
             <div id="sindiran-manual-tab" class="tab-content">
@@ -241,10 +241,10 @@
                     <input type="text" id="manual-name-sindiran" placeholder="Contoh: Budi, Ani, atau Joko">
                 </div>
                 <div class="input-section">
-                    <label for="custom-insult">Tulis Sindiran Manual:</label>
-                    <textarea id="custom-insult" rows="5" placeholder="Tulis sindiran kreatifmu di sini..."></textarea>
+                    <label for="custom-sindiran">Tulis Sindiran Manual:</label>
+                    <textarea id="custom-sindiran" rows="5" placeholder="Tulis sindiran kreatifmu di sini..."></textarea>
                 </div>
-                <button onclick="generateManualInsult()">Tampilkan Sindiran</button>
+                <button onclick="generateManualSindiran()">Tampilkan Sindiran</button>
             </div>
         </div>
 
@@ -286,14 +286,14 @@
         
         <div id="result-container">
             <div id="target-name" class="floating"></div>
-            <div id="insult-text"></div>
+            <div id="result-text"></div>
             <button onclick="resetForm()" style="margin-top: 40px;">Buat Lagi</button>
         </div>
     </div>
 
     <script>
         // --- DATA KATA-KATA ---
-        const insults = {
+        const sindiranWords = {
             mild: [
                 `{name}, lu tuh kayak TikToker yang kontennya cuma dance-dance gitu, viral sebentar terus ilang 🕺💀`,
                 `Kalo kebodohan itu energi, {name} bisa jadi solusi krisis listrik nasional 🔋😂`,
@@ -454,8 +454,6 @@
             const mainTabButtons = document.querySelectorAll('.tab-buttons:not(.sub-tabs) .tab-btn');
             mainTabButtons.forEach(btn => btn.classList.remove('active'));
             event.currentTarget.classList.add('active');
-            
-            resetForm();
         }
 
         function openSubTab(tabId, parentId, event) {
@@ -470,33 +468,33 @@
         }
 
         // --- GENERATOR SINDIRAN ---
-        function generateAutoInsult() {
+        function generateAutoSindiran() {
             const name = document.getElementById('auto-name-sindiran').value.trim();
-            const level = document.getElementById('insult-level').value;
+            const level = document.getElementById('sindiran-level').value;
             
             if (!name) {
                 alert('Masukkan nama target terlebih dahulu!');
                 return;
             }
             
-            const selectedInsults = insults[level];
-            let randomInsult = selectedInsults[Math.floor(Math.random() * selectedInsults.length)];
-            randomInsult = randomInsult.replace(/{name}/g, name);
+            const selectedSindiran = sindiranWords[level];
+            let randomSindiran = selectedSindiran[Math.floor(Math.random() * selectedSindiran.length)];
+            randomSindiran = randomSindiran.replace(/{name}/g, name);
             
-            showResult(name, randomInsult, 'sindiran-generator');
+            showResult(name, randomSindiran, 'sindiran-generator');
             createConfetti();
         }
 
-        function generateManualInsult() {
+        function generateManualSindiran() {
             const name = document.getElementById('manual-name-sindiran').value.trim();
-            const insult = document.getElementById('custom-insult').value.trim();
+            const sindiran = document.getElementById('custom-sindiran').value.trim();
             
-            if (!name || !insult) {
+            if (!name || !sindiran) {
                 alert('Isi nama target dan sindiran terlebih dahulu!');
                 return;
             }
             
-            showResult(name, insult, 'sindiran-generator');
+            showResult(name, sindiran, 'sindiran-generator');
             createConfetti();
         }
 
@@ -533,7 +531,7 @@
         // --- FUNGSI UTAMA ---
         function showResult(name, text, parentId) {
             document.getElementById('target-name').textContent = name;
-            document.getElementById('insult-text').textContent = text;
+            document.getElementById('result-text').textContent = text;
             
             document.getElementById('result-container').style.display = 'block';
             document.getElementById(parentId).style.display = 'none';
@@ -551,7 +549,7 @@
             });
 
             // Reset input values for all generators
-            ['auto-name-sindiran', 'manual-name-sindiran', 'custom-insult', 'auto-name-baper', 'manual-name-baper', 'custom-baper'].forEach(id => {
+            ['auto-name-sindiran', 'manual-name-sindiran', 'custom-sindiran', 'auto-name-baper', 'manual-name-baper', 'custom-baper'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.value = '';
             });
